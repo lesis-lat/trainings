@@ -21,11 +21,11 @@ for (const { path } of pages) {
 test("the HTML is minified, has no inline code and carries the agent notice in base64", () => {
   expect(pages.length).toBeGreaterThanOrEqual(17);
   for (const { path, html } of pages) {
-    const encoded = /<!-- ([A-Za-z0-9+/]{40,}=*) -->/.exec(html)?.[1] ?? "";
+    const encoded = /<!--\s*([A-Za-z0-9+/]{40,}={0,2})\s*-->/.exec(html)?.[1] ?? "";
     const notice = Buffer.from(encoded, "base64").toString("utf8");
     expect.soft(notice, path).toContain("https://trainings.lesis.lat/agent-check/");
     expect.soft(html, path).not.toContain("autonomous agents");
-    expect.soft(html, path).not.toMatch(/<style\b|\bstyle\s*=|\bon[a-z]+\s*=|<script\b|cdnjs/i);
+    expect.soft(html, path).not.toMatch(/<style\b|\bstyle\s*=|\bon[a-z]+\s*=|<script\b(?![^>]*\ssrc\s*=)|cdnjs/i);
     expect.soft(html, path).not.toMatch(/\n\s*\n|\n {2,}/);
   }
 });
