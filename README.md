@@ -10,10 +10,8 @@
 This repository contains the source code of **LESIS Trainings** (trainings.lesis.lat), the
 education arm of [LESIS](https://lesis.lat).
 
-It is a Jekyll site that inherits the LESIS identity primitives — IBM Plex Sans / IBM Plex Mono,
-pure black on white, 1px hairlines, monospace metadata — but uses its own layout system, designed
-around the education flow rather than the main site's 50/50 split. See **Identity** below before
-changing any styling.
+It is a Jekyll site that shares the visual identity of the main site and adds the pieces an
+education site needs. See **Identity** below before changing any styling.
 
 ### Running Locally
 
@@ -22,25 +20,22 @@ changing any styling.
 bundle install
 npm ci
 
-# Type-check and bundle the TypeScript into assets/scripts/main.min.js
+# Build the site into _site/, minified as in production
 npm run build
 
-# Run the development server (Jekyll compiles the Sass on its own)
-bundle exec jekyll serve
-
-# Access at http://localhost:4000
+# Serve it at http://127.0.0.1:4173
+node tools/serve.ts
 ```
 
-Run `npm run watch` in a second terminal to rebuild the TypeScript on every change.
-
 Scripts are written in TypeScript under `src/scripts/` and styles in Sass under `_sass/`, with
-`assets/css/style.scss` as the entry point. The compiled `main.min.js` is not committed: CI
-builds it before every Jekyll build.
+`assets/css/style.scss` as the entry point. The compiled scripts are not committed: CI
+builds them before every Jekyll build.
 
 ### Project Structure
 
 ```text
-├── _data/i18n/      # Translation strings, one file per locale (en.yml, pt.yml)
+├── _data/i18n/      # Translation strings, one file per locale (en.yml, pt.yml, es.yml)
+├── _data/footer/    # Footer links, one file per locale
 ├── _includes/       # header, footer, catalog, course-card, next-cohort,
 │                    # schedule-table, urls + i18n bootstrap
 ├── _layouts/        # default (shell), course (syllabus + sticky rail)
@@ -48,6 +43,8 @@ builds it before every Jekyll build.
 ├── _sass/           # Sass partials, one per site section
 ├── assets/          # Sass entry point, fonts and images
 ├── src/scripts/     # TypeScript sources, bundled by esbuild
+├── tools/           # Build steps and the local preview server
+├── tests/           # Unit and end-to-end tests
 ├── pt/              # Portuguese entry points
 ├── es/              # Spanish entry points
 ├── index.html       # Home / catalog (English)
@@ -103,36 +100,43 @@ in on every locale.
 
 ### Identity
 
-This site shares the LESIS **identity primitives** but not the main site's layout. The primitives
-are inherited and must not drift:
+The site uses the same identity as [lesis.lat](https://lesis.lat): the same color tokens, IBM Plex
+Sans and Mono, header, buttons, closing band with archive photography, and footer. `_sass/_base.scss`,
+`_header.scss`, `_band.scss` and `_footer.scss` follow the partials in `src/styles/partials/` of the
+`lesis-lat.github.io` repository; when one changes there, change it here. The footer looks the same but has
+its own content: catalog, courses, a few links to the main site (`_data/footer/<lang>.yml`) and contacts.
 
-- **Type** — IBM Plex Sans (300 body, 400 headings); IBM Plex Mono for every piece of metadata:
-  labels, dates, durations, status flags, buttons, table columns. **IBM Plex is self-hosted** from
-  `assets/fonts` (woff2, ttf fallback) — there is no Google Fonts request, so type never falls
-  back to a system face if a CDN is blocked. Only weights 300 and 400 are declared; add an
-  `@font-face` before using a new weight.
-- **Alignment** — running text is justified with `hyphens: auto`. Headings and all chrome (nav,
-  labels, mono metadata, tables, buttons) stay left-aligned: justifying a display heading stretches
-  its first line edge to edge. Drop the `hyphens` declaration on `body` if you prefer gaps to
-  hyphens.
-- **Color** — `#000` on `#fff`. `#555` secondary text, `#8a8a8a` muted metadata, `#dcdcdc`
-  hairlines, `#f4f4f2` inset blocks. **No accent color** — status is carried by a black fill,
-  never by hue.
-- **Rules** — 1px. No border radius, no shadows, no gradients.
-- **Buttons** — black block, white monospace label, trailing `→`.
+What is specific to trainings, and should stay that way:
 
-Everything else is specific to trainings and built around the education flow:
+- **Status flags**: filled for open, outlined for coming soon, muted for closed. Never a hue.
+- **Next cohort**: the first open course, shown on the home page.
+- **Course page**: the syllabus on the left and a sticky enrollment panel on the right, which comes
+  first on small screens.
+- **Syllabus**: modules numbered continuously across sessions, with the duration in mono.
+- **Schedule**: every session of every course in one table.
 
-- **Catalog shell** — sticky full-width top bar (symbol + `LESIS TRAININGS`, nav, language
-  switcher) over a 1180px content canvas. No archival photography: the main site's photo panel is
-  deliberately absent here, and the type system carries the whole design.
-- **Section labels** — mono caps followed by a hairline that fills the row (`.label`).
-- **Course page** — content column plus a **sticky enrollment rail** carrying the meta table and
-  the apply button, so the decision stays one click away through a long syllabus. The rail
-  unsticks and becomes a horizontal band under 1000px.
-- **Syllabus** — modules numbered continuously across sessions, duration right-aligned in mono.
-- **Base font size is 15px**, not the main site's 13px. Deliberate: this site is read, not
-  skimmed, and syllabus pages are long.
+Running text is justified with hyphenation; headings and labels are not. Labels in `_data/i18n/` are
+written in sentence case, and the CSS sets capitals where the design needs them.
+
+### Build, security and performance
+
+`npm run build` compiles the TypeScript, runs Jekyll (which compiles the Sass) and then processes the
+HTML: it is minified, CSS and JS links get a content hash, and the notice to AI agents from
+`_includes/agent-notice.html` is published as base64. The Content Security Policy forbids inline
+scripts and styles. Images outside the first screen use `loading="lazy"`.
+
+`tools/` and `src/scripts/modules/` are shared with the `lesis-lat.github.io` repository.
+
+### Tests
+
+```bash
+npm run typecheck
+npm test                 # unit tests (Vitest)
+npm run test:mutation    # mutation tests (Stryker)
+npm run test:e2e         # end-to-end tests (Playwright), after npm run build
+```
+
+Set `PLAYWRIGHT_CHANNEL=chrome` to use an installed Chrome instead of `npx playwright install chromium`.
 
 ### Voice
 

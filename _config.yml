@@ -15,7 +15,10 @@ collections:
 
 sass:
   style: compressed
-  sourcemap: development
+  sourcemap: never
+
+include:
+  - .well-known
 
 exclude:
   - Dockerfile
@@ -29,6 +32,14 @@ exclude:
   - package.json
   - package-lock.json
   - tsconfig.json
+  - "*.config.ts"
+  - stryker.config.json
+  - tests
+  - tools
+  - reports
+  - coverage
+  - test-results
+  - playwright-report
   - Gemfile
   - Gemfile.lock
   - vendor

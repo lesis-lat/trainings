@@ -1,88 +1,195 @@
-/* --------------------------------------------------------------------------
-   Catalog cards
-   -------------------------------------------------------------------------- */
+@use "base" as *;
+
+.status {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid currentColor;
+    color: var(--ink);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-open {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.status-closed {
+    border-color: var(--line);
+    color: var(--muted);
+}
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: clamp(20px, 2.5vw, 40px);
 }
 
 .card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    padding: 1.75rem;
-    border: 1px solid var(--rule);
-    transition: border-color 0.2s;
-}
+    padding: clamp(22px, 2.2vw, 34px);
+    border: 1px solid var(--line);
+    transition: border-color 0.2s, background 0.2s;
 
-.card:hover {
-    border-color: var(--ink);
+    &:hover {
+        border-color: var(--ink);
+        background: var(--paper-deep);
+    }
 }
 
 .card-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.card-index {
-    font-family: var(--mono);
-    font-size: 0.95rem;
-    color: var(--faint);
-}
-
-.card-title {
-    margin: 0 0 0.5rem;
-    font-weight: 400;
-    font-size: 1.2rem;
-    line-height: 1.35;
-}
-
-.card-title a {
-    text-decoration: none;
-}
-
-.card-title a {
-    border-bottom: 1px solid var(--rule);
-}
-
-.card-title a:hover {
-    border-bottom-color: var(--ink);
-}
-
-.card-lead {
-    margin: 0 0 1.5rem;
+    margin-bottom: 28px;
     color: var(--muted);
 }
 
+.card-title {
+    @include display;
+
+    font-size: clamp(22px, 1.8vw, 27px);
+
+    a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+}
+
+.card-lead {
+    margin: 12px 0 28px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
 .card-meta {
-    display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: 0.35rem 1rem;
-    margin: 0 0 1.75rem;
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    line-height: 1.5;
-}
+    margin-bottom: 28px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
 
-.card-meta dt {
-    color: var(--faint);
-}
+    > div {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr);
+        gap: 16px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+    }
 
-.card-meta dd {
-    margin: 0;
+    dt {
+        color: var(--muted);
+    }
+
+    dd {
+        color: var(--ink);
+    }
 }
 
 .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     margin-top: auto;
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-decoration: none;
-    border-bottom: 1px solid var(--ink);
-    align-self: flex-start;
-    padding-bottom: 2px;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.card:hover .ar {
+    transform: translateX(3px);
+}
+
+.cohort {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: clamp(24px, 2.6vw, 40px) 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+
+    @media (max-width: 860px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cohort-date {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+
+    .n {
+        color: var(--ink);
+        font-size: 22px;
+    }
+}
+
+.cohort h3 {
+    @include display;
+
+    font-size: clamp(22px, 1.8vw, 27px);
+}
+
+.cohort p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.schedule {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+
+    th {
+        padding: 0 24px 14px 0;
+        border-bottom: 1px solid var(--ink);
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 400;
+        text-align: left;
+    }
+
+    td {
+        padding: 16px 24px 16px 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+        vertical-align: baseline;
+        white-space: nowrap;
+    }
+
+    tbody tr {
+        transition: background 0.2s;
+    }
+
+    tbody tr:hover {
+        background: var(--paper-deep);
+    }
+
+    td.schedule-course {
+        min-width: 260px;
+        color: var(--ink);
+        white-space: normal;
+    }
+
+    .schedule-course a:hover {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+    }
+
+    .n {
+        color: var(--ink);
+    }
+}
+
+.schedule-weekday {
+    margin-left: 10px;
 }

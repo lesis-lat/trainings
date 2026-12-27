@@ -1,9 +1,3 @@
-{% comment %}
-Locale-aware page URLs, built from the locale's `root`. Included by header.html
-and the course layout so neither depends on the other having run first.
-
-Exposes: home_url, courses_url, schedule_url
-{% endcomment %}
 {% assign home_url = t.root %}
 {% assign courses_url = t.root | append: 'courses.html' %}
 {% assign schedule_url = t.root | append: 'schedule.html' %}

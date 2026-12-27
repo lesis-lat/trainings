@@ -9,10 +9,15 @@ keywords: "LESIS, cursos, entrenamiento en seguridad, taller, inscripciones"
 ---
 {% include i18n.html %}
 
-<section class="hero hero-sm">
+<section class="phead">
   <h1>{{ t.courses.title }}</h1>
 </section>
 
-<section class="section">
-  {% include catalog.html %}
+<section class="sec">
+  <div class="wrap">
+    <h2 class="visually-hidden">{{ t.home.catalog }}</h2>
+    {% include catalog.html %}
+  </div>
 </section>
+
+{% include closing.html %}

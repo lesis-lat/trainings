@@ -1,9 +1,5 @@
 name: Deploy to GitHub Pages
 
-# Builds with this repository's own Gemfile (Jekyll 4.x) rather than relying on
-# the classic Pages build, which pins Jekyll 3.9 and would not match what is
-# tested locally. The schedule table uses the `push` filter and `{% continue %}`,
-# so build parity matters.
 
 on:
   push:
@@ -44,19 +40,18 @@ jobs:
         env:
           npm_config_ignore_scripts: "true"
 
-      - name: Build TypeScript
-        run: npm run build
-
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Build site
-        run: bundle exec jekyll build --trace
+        run: npm run build
         env:
           JEKYLL_ENV: production
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          include-hidden-files: true
 
   deploy:
     needs: build

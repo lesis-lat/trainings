@@ -5,15 +5,14 @@ layout: default
 {% assign status_key = 'status_' | append: page.status %}
 {% include urls.html %}
 
-<article class="course">
-  <a class="backlink" href="{{ courses_url | relative_url }}"><span aria-hidden="true">←</span> {{ t.course.back }}</a>
+<header class="phead">
+  <a class="backlink" href="{{ courses_url | relative_url }}">{% include arrow.html class="al" %} {{ t.course.back }}</a>
+  <h1>{{ page.heading }}</h1>
+  <p class="lead">{{ page.subtitle }}</p>
+  <span class="status status-{{ page.status }}">{{ t.courses[status_key] }}</span>
+</header>
 
-  <header class="course-hero">
-    <span class="status status-{{ page.status }}">{{ t.courses[status_key] }}</span>
-    <h1>{{ page.heading }}</h1>
-    <p class="course-hero-lead">{{ page.subtitle }}</p>
-  </header>
-
+<div class="course">
   <div class="course-grid">
     <div class="course-body">
       <p class="callout">{{ t.course.language_notice_html }}</p>
@@ -23,7 +22,7 @@ layout: default
       {% if page.outcomes %}
       <section class="block">
         <h2 class="label">{{ t.course.outcomes }}</h2>
-        <ul class="rows">
+        <ul class="list">
           {% for item in page.outcomes %}<li>{{ item }}</li>{% endfor %}
         </ul>
       </section>
@@ -44,33 +43,31 @@ layout: default
         {% assign n = 0 %}
         {% for session in page.sessions %}
         <div class="session">
-          {% comment %}A single undated session has nothing to label, so the head is dropped.{% endcomment %}
           {% if page.sessions.size > 1 or session.date %}
           <div class="session-head">
-            {% if page.sessions.size > 1 %}<span class="session-tag">{{ t.course.session }} {{ forloop.index }}</span>{% endif %}
-            {% if session.date %}<span class="session-when">{{ session.date }}{% if session.weekday %} · {{ session.weekday }}{% endif %}{% if session.time %} · {{ session.time }}{% endif %}</span>{% endif %}
+            {% if page.sessions.size > 1 %}<b>{{ t.course.session }} {{ forloop.index }}</b>{% endif %}
+            {% if session.date %}<span>{{ session.date }}{% if session.weekday %} · {{ session.weekday }}{% endif %}{% if session.time %} · {{ session.time }}{% endif %}</span>{% endif %}
           </div>
           {% endif %}
           <ol class="modules">
             {% for module in session.modules %}
-            {% comment %}A pause occupies the timeline but is not a numbered module.{% endcomment %}
             {% if module.pause %}
             <li class="module module-pause">
-              <span class="module-index" aria-hidden="true">·</span>
-              <div class="module-body"><h3>{{ module.title }}</h3></div>
-              <span class="module-duration">{{ module.duration }}</span>
+              <span class="n" aria-hidden="true">·</span>
+              <div><h3>{{ module.title }}</h3></div>
+              <span class="n">{{ module.duration }}</span>
             </li>
             {% else %}
             {% assign n = n | plus: 1 %}
             <li class="module">
-              <span class="module-index" aria-hidden="true">{{ n | prepend: '0' | slice: -2, 2 }}</span>
-              <div class="module-body">
+              <span class="n" aria-hidden="true">{{ n | prepend: '0' | slice: -2, 2 }}</span>
+              <div>
                 <h3>{{ module.title }}</h3>
                 <ul class="topics">
                   {% for topic in module.topics %}<li>{{ topic }}</li>{% endfor %}
                 </ul>
               </div>
-              <span class="module-duration">{{ module.duration }}</span>
+              <span class="n">{{ module.duration }}</span>
             </li>
             {% endif %}
             {% endfor %}
@@ -87,7 +84,7 @@ layout: default
         {% if items %}
         <section class="block">
           <h2 class="label">{{ t.course[block] }}</h2>
-          <ul class="rows">
+          <ul class="list">
             {% for item in items %}<li>{{ item }}</li>{% endfor %}
           </ul>
           {% if block == 'prerequisites' and page.prerequisites_note %}<p class="note">{{ page.prerequisites_note }}</p>{% endif %}
@@ -116,36 +113,36 @@ layout: default
         <h2 class="label">{{ t.course.pricing }}</h2>
         {% for paragraph in page.pricing %}<p>{{ paragraph }}</p>{% endfor %}
         {% if page.pricing_tiers %}
-        <ul class="tiers">
+        <ul class="ladder ladder-3">
           {% for tier in page.pricing_tiers %}
           <li>
-            <span class="tier-label">{{ tier.label }}</span>
-            <span class="tier-seats">{{ tier.seats }}</span>
-            <span class="tier-price">{{ tier.price }}</span>
+            <span>{{ tier.label }}</span>
+            <span class="muted">{{ tier.seats }}</span>
+            <span>{{ tier.price }}</span>
           </li>
           {% endfor %}
         </ul>
         {% endif %}
         {% if page.pricing_note %}<p class="note">{{ page.pricing_note }}</p>{% endif %}
-        {% if page.pricing_tiers %}<p class="callout callout-inline">{{ t.course.discount_html }}</p>{% endif %}
+        {% if page.pricing_tiers %}<p class="callout">{{ t.course.discount_html }}</p>{% endif %}
       </section>
       {% endif %}
 
       {% if page.refund_policy %}
       <section class="block">
         <h2 class="label">{{ t.course.refund }}</h2>
-        <p class="callout callout-inline callout-lead">{{ t.course.refund_withdrawal_html }}</p>
+        <p class="callout">{{ t.course.refund_withdrawal_html }}</p>
         <p>{{ t.course.refund_intro }}</p>
-        <ul class="terms">
+        <ul class="ladder">
           {% for tier in t.refund_tiers %}
           <li>
-            <span class="term-label">{{ tier.label }}</span>
-            <span class="term-value">{{ tier.value }}</span>
+            <span>{{ tier.label }}</span>
+            <span>{{ tier.value }}</span>
           </li>
           {% endfor %}
         </ul>
         <p class="note">{{ t.course.refund_transfer }}</p>
-        <p class="callout callout-inline"><b>{{ t.course.refund_note_title }}</b> {{ t.course.refund_note }}</p>
+        <p class="callout"><b>{{ t.course.refund_note_title }}</b> {{ t.course.refund_note }}</p>
       </section>
       {% endif %}
 
@@ -155,7 +152,7 @@ layout: default
         <ol class="steps">
           {% for step in page.enrollment_steps %}
           <li>
-            <span class="step-index" aria-hidden="true">{{ forloop.index }}</span>
+            <span class="n" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
             <div>
               <h3>{{ step.title }}</h3>
               <p>{{ step.body }}</p>
@@ -170,7 +167,7 @@ layout: default
 
     <aside class="course-rail" aria-label="{{ t.courses.details }}">
       <div class="rail">
-        <dl class="rail-meta">
+        <dl>
           {% for row in page.meta %}
           <div>
             <dt>{{ t.meta[row.key] }}</dt>
@@ -180,10 +177,12 @@ layout: default
         </dl>
 
         {% if page.registration_url %}
-        <a class="button" href="{{ page.registration_url }}" target="_blank" rel="noopener noreferrer">{{ page.registration_label | default: t.courses.apply }} <span aria-hidden="true">→</span></a>
+        <a class="btn solid" href="{{ page.registration_url }}" target="_blank" rel="noopener noreferrer">{{ page.registration_label | default: t.courses.apply }} {% include arrow.html %}</a>
         {% endif %}
         <a class="rail-email" href="mailto:trainings@lesis.lat">trainings@lesis.lat</a>
       </div>
     </aside>
   </div>
-</article>
+</div>
+
+{% include closing.html %}

@@ -5,11 +5,14 @@ vendor/
 *.tmp
 /newsletter-preview.png
 
-# local build
 .bundle/
 .jekyll-cache/
 .claude/
 
-# generated assets
 node_modules/
-assets/scripts/main.min.js
+assets/scripts/
+coverage/
+reports/
+.stryker-tmp/
+test-results/
+playwright-report/

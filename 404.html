@@ -1,0 +1,21 @@
+---
+layout: default
+lang: en
+permalink: /404.html
+noindex: true
+title: "Page not found | LESIS Trainings"
+description: "Page not found"
+---
+{% include i18n.html %}
+{% include urls.html %}
+
+<section class="band closing tall" aria-labelledby="err-title">
+  {% include switchboard.html %}
+  <div class="wrap">
+    <p class="n">404 · Page not found</p>
+    <h1 id="err-title">This line is not connected.</h1>
+    <p class="intro">The page you asked for has moved, or it never existed. For anything else, write to <a href="mailto:trainings@lesis.lat">trainings@lesis.lat</a>.</p>
+    <div class="acts"><a class="btn light" href="{{ courses_url | relative_url }}">{{ t.home.browse }} {% include arrow.html %}</a></div>
+  </div>
+  <p class="cap"><span><span class="k">{{ t.photo.label }}</span>{{ t.photo.caption }}</span><span class="n">LESIS / 404</span></p>
+</section>

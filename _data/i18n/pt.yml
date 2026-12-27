@@ -18,17 +18,20 @@ brand:
 nav:
   courses: "Cursos"
   schedule: "Agenda"
+  contact: "Contato"
+  menu: "Menu"
 
 home:
+  browse: "Ver cursos"
   title: "Formação aplicada em segurança"
   lead: >-
     Formações práticas para quem já atua no mercado, sobre temas nichados e especializados.
     Programas curtos, de alto rigor técnico, conduzidos por profissionais que vivem esses
     problemas no dia a dia.
-  next_cohort: "PRÓXIMA TURMA"
-  catalog: "CATÁLOGO"
+  next_cohort: "Próxima turma"
+  catalog: "Catálogo"
   empty: "Nenhum treinamento agendado no momento."
-  principles: "COMO ENSINAMOS"
+  principles: "Como ensinamos"
   principle_1_title: "Prática sobre casos reais"
   principle_1_body: >-
     Os conceitos partem de problemas e casos reais da indústria e são trabalhados em exercícios
@@ -47,63 +50,61 @@ home:
   custom_body: >-
     Desenhamos programas sob medida para times de engenharia, dados e segurança, construídos a
     partir dos sistemas e do modelo de ameaças de cada organização.
-  custom_cta: "FALE CONOSCO"
+  custom_cta: "Fale conosco"
 
 
 courses:
   title: "Cursos"
   empty: "Nenhum treinamento agendado no momento."
-  status_open: "INSCRIÇÕES ABERTAS"
-  status_closed: "INSCRIÇÕES ENCERRADAS"
-  status_soon: "EM BREVE"
-  details: "DETALHES DO CURSO"
-  apply: "INSCREVA-SE"
+  status_open: "Inscrições abertas"
+  status_closed: "Inscrições encerradas"
+  status_soon: "Em breve"
+  details: "Detalhes do curso"
+  apply: "Inscreva-se"
 
 schedule:
   title: "Agenda"
   lead: "Todos os encontros agendados, em ordem cronológica."
   empty: "Nenhum encontro agendado no momento."
-  col_date: "DATA"
-  col_time: "HORÁRIO"
-  col_course: "CURSO"
-  col_session: "ENCONTRO"
+  col_date: "Data"
+  col_time: "Horário"
+  col_course: "Curso"
+  col_session: "Encontro"
 
 course:
-  back: "TODOS OS CURSOS"
-  objective: "OBJETIVO"
-  outcomes: "AO FINAL DO TREINAMENTO, VOCÊ SERÁ CAPAZ DE"
-  audience: "PARA QUEM É"
-  syllabus: "CONTEÚDO PROGRAMÁTICO"
-  methodology: "METODOLOGIA"
-  materials: "MATERIAL FORNECIDO"
-  prerequisites: "PRÉ-REQUISITOS"
-  requirements: "REQUISITOS TÉCNICOS"
-  instructor: "SOBRE O INSTRUTOR"
-  pricing: "INVESTIMENTO"
+  back: "Todos os cursos"
+  objective: "Objetivo"
+  outcomes: "Ao final do treinamento, você será capaz de"
+  audience: "Para quem é"
+  syllabus: "Conteúdo programático"
+  methodology: "Metodologia"
+  materials: "Material fornecido"
+  prerequisites: "Pré-requisitos"
+  requirements: "Requisitos técnicos"
+  instructor: "Sobre o instrutor"
+  pricing: "Investimento"
   discount_html: >-
     Podemos oferecer descontos de até 50% caso você faça parte de um grupo minoritário ou esteja em
     situação de vulnerabilidade social e não possa pagar o valor integral. Escreva para
     <a href="mailto:trainings@lesis.lat">trainings@lesis.lat</a> e avaliaremos caso a caso,
     mediante disponibilidade de vaga.
-  refund: "POLÍTICA DE CANCELAMENTO E REEMBOLSO"
+  refund: "Política de cancelamento e reembolso"
   refund_withdrawal_html: >-
     <b>Direito de arrependimento.</b> Nos 7 dias corridos seguintes à inscrição você pode desistir
     e receber 100% do valor pago, sem precisar justificar. Essa garantia prevalece sobre as faixas
     abaixo.
   refund_intro: "Passado esse prazo, o reembolso varia conforme a antecedência em relação à data de início do treinamento."
   refund_transfer: "A menos de 7 dias do início, ainda que sem reembolso, a vaga pode ser transferida para outra pessoa ou para a turma seguinte."
-  refund_note_title: "OBSERVAÇÃO IMPORTANTE"
+  refund_note_title: "Observação importante"
   refund_note: "Em todos os casos de cancelamento, o valor do reembolso é calculado sobre o valor total pago pela inscrição, deduzindo-se quaisquer impostos, taxas, juros ou multas cobradas pela administradora do pagamento (cartão de crédito, banco, etc.), independentemente da forma de pagamento utilizada."
-  location: "LOCAL"
-  registration: "COMO FUNCIONA A INSCRIÇÃO"
-  session: "ENCONTRO"
-  total: "TOTAL"
+  location: "Local"
+  registration: "Como funciona a inscrição"
+  session: "Encontro"
+  total: "Total"
   language_notice_html: >-
     <b>Este treinamento é conduzido em português (pt-BR).</b> Todos os encontros, materiais e
     exercícios são em português.
 
-# Política de cancelamento, compartilhada por todos os cursos pagos.
-# Renderizada quando o curso declara `refund_policy: true` no front matter.
 refund_tiers:
   - label: "30 dias ou mais antes do início"
     value: "Reembolso de 90%"
@@ -113,15 +114,19 @@ refund_tiers:
     value: "Sem reembolso"
 
 meta:
-  format: "FORMATO"
-  language: "IDIOMA"
-  duration: "CARGA HORÁRIA"
-  dates: "DATAS"
-  location: "LOCAL"
-  price: "INVESTIMENTO"
-  seats: "VAGAS"
-  level: "NÍVEL"
+  format: "Formato"
+  language: "Idioma"
+  duration: "Carga horária"
+  dates: "Datas"
+  location: "Local"
+  price: "Investimento"
+  seats: "Vagas"
+  level: "Nível"
 
 footer:
   social_prefix: "LESIS no"
   tagline: "Laboratory of Engineering Studies in Information Security"
+
+photo:
+  label: "Foto"
+  caption: "Do arquivo: uma central telefônica, anos 1940."

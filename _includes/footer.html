@@ -1,16 +1,48 @@
+{% assign footer = site.data.footer[lang] %}
 <footer class="site-footer">
-  <div class="site-footer-inner">
-    <ul class="social-icons">
-      <li><a href="https://www.instagram.com/lesis.lat/" target="_blank" rel="noopener noreferrer" aria-label="{{ t.footer.social_prefix }} Instagram"><i aria-hidden="true" class="fab fa-instagram"></i></a></li>
-      <li><a href="https://x.com/lesis_lat" target="_blank" rel="noopener noreferrer" aria-label="{{ t.footer.social_prefix }} Twitter"><i aria-hidden="true" class="fab fa-twitter"></i></a></li>
-      <li><a href="https://github.com/lesis-lat" target="_blank" rel="noopener noreferrer" aria-label="{{ t.footer.social_prefix }} GitHub"><i aria-hidden="true" class="fab fa-github"></i></a></li>
-      <li><a href="https://www.linkedin.com/company/lesis-lat/" target="_blank" rel="noopener noreferrer" aria-label="{{ t.footer.social_prefix }} LinkedIn"><i aria-hidden="true" class="fab fa-linkedin"></i></a></li>
-    </ul>
-
-    <div class="site-footer-text">
-      <p><a href="mailto:trainings@lesis.lat">trainings@lesis.lat</a> - www.lesis.lat</p>
-      <p>São Paulo | Buenos Aires | Lisbon</p>
-      <p>{{ t.footer.tagline }} | 2023 - 2026</p>
+  <div class="wrap site-footer-inner">
+    <div class="site-footer-cols">
+      <div>
+        <h2>Trainings</h2>
+        <a href="{{ home_url | relative_url }}">{{ t.home.catalog }}</a>
+        <a href="{{ schedule_url | relative_url }}">{{ t.nav.schedule }}</a>
+        <a href="mailto:trainings@lesis.lat">{{ t.home.custom_title }}</a>
+      </div>
+      <div>
+        <h2>{{ footer.courses }}</h2>
+        {% assign footer_courses = site.courses | where: "lang", lang | sort: "ref" %}
+        {% for course in footer_courses %}
+        <a href="{{ course.url | relative_url }}">{{ course.heading }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <h2>LESIS</h2>
+        {% for link in footer.links %}
+        <a href="{{ link.url }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <h2>{{ footer.contact }}</h2>
+        <a href="mailto:trainings@lesis.lat">trainings@lesis.lat</a>
+        <a href="mailto:contact@lesis.lat">contact@lesis.lat</a>
+        <a href="mailto:security@lesis.lat">security@lesis.lat</a>
+        {% include social-icons.html %}
+      </div>
     </div>
+    <div class="site-footer-meta">
+      <p class="site-footer-legal">{{ footer.legal_before }} <svg viewBox="0 0 16 16" width="11" height="11" role="img" aria-label="{{ footer.legal_heart }}"><path d="M8 14s-5.5-3.4-5.5-7.2C2.5 4.6 4 3 5.8 3 7 3 7.7 3.7 8 4.4 8.3 3.7 9 3 10.2 3 12 3 13.5 4.6 13.5 6.8 13.5 10.6 8 14 8 14z" fill="currentColor"/></svg> {{ footer.legal_after }}</p>
+      {% if translations.size > 1 %}
+      <ul class="site-footer-lang" aria-label="{{ t.a11y.languages }}">
+        {% for rendering in translations %}
+        {% assign locale = site.data.i18n[rendering.lang] %}
+        <li><a href="{{ rendering.url | relative_url }}" hreflang="{{ locale.html_lang }}" lang="{{ locale.html_lang }}"{% if rendering.lang == lang %} aria-current="page"{% endif %}>{{ locale.name }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+  <a href="/internal/" rel="nofollow" tabindex="-1" aria-hidden="true" hidden>Internal</a>
+  <div class="site-footer-mark" aria-hidden="true">
+    <img src="{{ '/assets/images/wordmark-branco.png' | relative_url }}" alt="" width="1348" height="545" loading="lazy" decoding="async">
   </div>
 </footer>

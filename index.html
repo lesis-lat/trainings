@@ -8,41 +8,35 @@ description: "Hands-on security trainings taught by the instructors who do the w
 keywords: "LESIS, trainings, security training, offensive security course, vulnerability research, data security engineering, workshop"
 ---
 {% include i18n.html %}
+{% include urls.html %}
 
-<section class="hero">
+<section class="phead">
   <h1>{{ t.home.title }}</h1>
-  <p class="hero-lead">{{ t.home.lead }}</p>
+  <p class="lead">{{ t.home.lead }}</p>
+  <div class="acts">
+    <a class="btn solid" href="{{ courses_url | relative_url }}">{{ t.home.browse }} {% include arrow.html %}</a>
+    <a class="btn line" href="{{ schedule_url | relative_url }}">{{ t.nav.schedule }}</a>
+  </div>
 </section>
 
 {% include next-cohort.html %}
 
-<section class="section">
-  <h2 class="label">{{ t.home.catalog }}</h2>
-  {% include catalog.html %}
+<section class="sec" aria-labelledby="catalog-title">
+  <div class="wrap">
+    <h2 class="disp" id="catalog-title">{{ t.home.catalog }}</h2>
+    {% include catalog.html %}
+  </div>
 </section>
 
-<section class="section">
-  <h2 class="label">{{ t.home.principles }}</h2>
-  <div class="principles">
-    <div>
-      <h3>{{ t.home.principle_1_title }}</h3>
-      <p>{{ t.home.principle_1_body }}</p>
-    </div>
-    <div>
-      <h3>{{ t.home.principle_2_title }}</h3>
-      <p>{{ t.home.principle_2_body }}</p>
-    </div>
-    <div>
-      <h3>{{ t.home.principle_3_title }}</h3>
-      <p>{{ t.home.principle_3_body }}</p>
+<section class="sec" aria-labelledby="principles-title">
+  <div class="wrap">
+    <h2 class="disp" id="principles-title">{{ t.home.principles }}</h2>
+    <div class="principles">
+      <div><h3>{{ t.home.principle_1_title }}</h3><p>{{ t.home.principle_1_body }}</p></div>
+      <div><h3>{{ t.home.principle_2_title }}</h3><p>{{ t.home.principle_2_body }}</p></div>
+      <div><h3>{{ t.home.principle_3_title }}</h3><p>{{ t.home.principle_3_body }}</p></div>
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <div>
-    <h2>{{ t.home.custom_title }}</h2>
-    <p>{{ t.home.custom_body }}</p>
-  </div>
-  <a class="button" href="mailto:trainings@lesis.lat">{{ t.home.custom_cta }} <span aria-hidden="true">→</span></a>
-</section>
+{% include closing.html %}

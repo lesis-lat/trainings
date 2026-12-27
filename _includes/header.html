@@ -1,20 +1,22 @@
 {% include urls.html %}
 {% include translations.html %}
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="{{ home_url | relative_url }}">
-      <img class="brand-mark" src="{{ '/assets/images/symbol-black.png' | relative_url }}" alt="" aria-hidden="true" fetchpriority="high">
-      <span class="brand-name">{{ t.brand.name }}</span>
-      <span class="brand-suffix">{{ t.brand.suffix }}</span>
-    </a>
-
-    <nav class="topnav" aria-label="{{ t.a11y.main_nav }}">
-      <ul class="nav-links">
-        <li><a href="{{ courses_url | relative_url }}"{% if page.url contains 'courses' %} class="active" aria-current="page"{% endif %}>{{ t.nav.courses }}</a></li>
-        <li><a href="{{ schedule_url | relative_url }}"{% if page.url contains 'schedule' %} class="active" aria-current="page"{% endif %}>{{ t.nav.schedule }}</a></li>
+<header class="top">
+  <a class="logo" href="{{ home_url | relative_url }}"><img src="{{ '/assets/images/logo-h64.png' | relative_url }}" alt="LESIS" width="99" height="28" fetchpriority="high"><span>Trainings</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-main"><i aria-hidden="true"></i>{{ t.nav.menu }}</button>
+  <nav id="nav-main" aria-label="{{ t.a11y.main_nav }}">
+    <a href="{{ courses_url | relative_url }}"{% if page.ref == 'courses' or page.collection == 'courses' %} aria-current="{% if page.ref == 'courses' %}page{% else %}true{% endif %}"{% endif %}>{{ t.nav.courses }}</a>
+    <a href="{{ schedule_url | relative_url }}"{% if page.ref == 'schedule' %} aria-current="page"{% endif %}>{{ t.nav.schedule }}</a>
+    <a class="nav-contact" href="mailto:trainings@lesis.lat">{{ t.nav.contact }}</a>
+    {% if translations.size > 1 %}
+    <div class="langs">
+      <button class="langs-btn" type="button" aria-expanded="false" aria-controls="langs-list" aria-label="{{ t.a11y.languages }}: {{ t.label }}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75a6.25 6.25 0 1 0 0 12.5 6.25 6.25 0 0 0 0-12.5zM1.75 8h12.5M8 1.75c3.6 3.6 3.6 8.9 0 12.5M8 1.75c-3.6 3.6-3.6 8.9 0 12.5" fill="none" stroke="currentColor"/></svg><span>{{ t.label }}</span><svg class="langs-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></button>
+      <ul class="langs-list" id="langs-list">
+        {% for rendering in translations %}
+        {% assign locale = site.data.i18n[rendering.lang] %}
+        <li><a href="{{ rendering.url | relative_url }}" hreflang="{{ locale.html_lang }}" lang="{{ locale.html_lang }}"{% if rendering.lang == lang %} aria-current="page"{% endif %}>{{ locale.name }}</a></li>
+        {% endfor %}
       </ul>
-
-      {% include language-switch.html %}
-    </nav>
-  </div>
+    </div>
+    {% endif %}
+  </nav>
 </header>

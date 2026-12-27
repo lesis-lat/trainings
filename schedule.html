@@ -9,11 +9,15 @@ keywords: "LESIS, schedule, training dates, workshop calendar"
 ---
 {% include i18n.html %}
 
-<section class="hero hero-sm">
+<section class="phead">
   <h1>{{ t.schedule.title }}</h1>
-  <p class="hero-lead">{{ t.schedule.lead }}</p>
+  <p class="lead">{{ t.schedule.lead }}</p>
 </section>
 
-<section class="section">
-  {% include schedule-table.html %}
+<section class="sec">
+  <div class="wrap">
+    {% include schedule-table.html %}
+  </div>
 </section>
+
+{% include closing.html %}

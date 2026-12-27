@@ -18,17 +18,20 @@ brand:
 nav:
   courses: "Courses"
   schedule: "Schedule"
+  contact: "Contact"
+  menu: "Menu"
 
 home:
+  browse: "Browse courses"
   title: "Applied security education"
   lead: >-
     Hands-on training for professionals already working in the field, on niche and specialised
     subjects. Short programs held to a high technical bar, delivered by people who work these
     problems day to day.
-  next_cohort: "NEXT COHORT"
-  catalog: "CATALOG"
+  next_cohort: "Next cohort"
+  catalog: "Catalog"
   empty: "No trainings scheduled at the moment."
-  principles: "HOW WE TEACH"
+  principles: "How we teach"
   principle_1_title: "Practice on real cases"
   principle_1_body: >-
     Concepts come from real problems and cases from industry and are worked through in hands-on
@@ -46,63 +49,61 @@ home:
   custom_body: >-
     We design tailored programs for engineering, data and security teams, built around the systems
     and threat model of each organization.
-  custom_cta: "TALK TO US"
+  custom_cta: "Talk to us"
 
 
 courses:
   title: "Courses"
   empty: "No trainings scheduled at the moment."
-  status_open: "ENROLLMENT OPEN"
-  status_closed: "ENROLLMENT CLOSED"
-  status_soon: "COMING SOON"
-  details: "COURSE DETAILS"
-  apply: "APPLY"
+  status_open: "Enrollment open"
+  status_closed: "Enrollment closed"
+  status_soon: "Coming soon"
+  details: "Course details"
+  apply: "Apply"
 
 schedule:
   title: "Schedule"
   lead: "Every scheduled session, in chronological order."
   empty: "No sessions scheduled at the moment."
-  col_date: "DATE"
-  col_time: "TIME"
-  col_course: "COURSE"
-  col_session: "SESSION"
+  col_date: "Date"
+  col_time: "Time"
+  col_course: "Course"
+  col_session: "Session"
 
 course:
-  back: "ALL COURSES"
-  objective: "OBJECTIVE"
-  outcomes: "BY THE END OF THE TRAINING, YOU WILL BE ABLE TO"
-  audience: "WHO IT IS FOR"
-  syllabus: "SYLLABUS"
-  methodology: "METHODOLOGY"
-  materials: "MATERIALS PROVIDED"
-  prerequisites: "PREREQUISITES"
-  requirements: "TECHNICAL REQUIREMENTS"
-  instructor: "INSTRUCTOR"
-  pricing: "INVESTMENT"
+  back: "All courses"
+  objective: "Objective"
+  outcomes: "By the end of the training, you will be able to"
+  audience: "Who it is for"
+  syllabus: "Syllabus"
+  methodology: "Methodology"
+  materials: "Materials provided"
+  prerequisites: "Prerequisites"
+  requirements: "Technical requirements"
+  instructor: "Instructor"
+  pricing: "Investment"
   discount_html: >-
     We can offer discounts of up to 50% if you belong to a minority group or are in a situation of
     social vulnerability and cannot afford the full price. Write to
     <a href="mailto:trainings@lesis.lat">trainings@lesis.lat</a> and we will assess it case by
     case, subject to seat availability.
-  refund: "CANCELLATION AND REFUND POLICY"
+  refund: "Cancellation and refund policy"
   refund_withdrawal_html: >-
     <b>Right of withdrawal.</b> Within 7 calendar days of registering you may cancel and receive
     100% of the amount paid, with no need to give a reason. This guarantee takes precedence over
     the tiers below.
   refund_intro: "After that period, the refund varies according to how far in advance the request is made relative to the training start date."
   refund_transfer: "Within 7 days of the start date, even where no refund applies, the seat can be transferred to another person or to the next cohort."
-  refund_note_title: "IMPORTANT NOTE"
+  refund_note_title: "Important note"
   refund_note: "In all cancellation cases, the refund amount is calculated on the total amount paid for the registration, less any taxes, fees, interest or penalties charged by the payment processor (credit card, bank, etc.), regardless of the payment method used."
-  location: "LOCATION"
-  registration: "HOW ENROLLMENT WORKS"
-  session: "SESSION"
-  total: "TOTAL"
+  location: "Location"
+  registration: "How enrollment works"
+  session: "Session"
+  total: "Total"
   language_notice_html: >-
     <b>This training is delivered in Portuguese (pt-BR).</b> All sessions, materials and exercises
     are in Portuguese.
 
-# Cancellation policy, shared by every paid course.
-# Rendered when a course declares `refund_policy: true` in its front matter.
 refund_tiers:
   - label: "30 days or more before the start date"
     value: "90% refund"
@@ -112,15 +113,19 @@ refund_tiers:
     value: "No refund"
 
 meta:
-  format: "FORMAT"
-  language: "LANGUAGE"
-  duration: "DURATION"
-  dates: "DATES"
-  location: "LOCATION"
-  price: "INVESTMENT"
-  seats: "SEATS"
-  level: "LEVEL"
+  format: "Format"
+  language: "Language"
+  duration: "Duration"
+  dates: "Dates"
+  location: "Location"
+  price: "Investment"
+  seats: "Seats"
+  level: "Level"
 
 footer:
   social_prefix: "LESIS on"
   tagline: "Laboratory of Engineering Studies in Information Security"
+
+photo:
+  label: "Photo"
+  caption: "From the archive: a telephone switchboard, 1940s."

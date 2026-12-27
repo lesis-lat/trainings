@@ -1,6 +1,3 @@
-{% comment %}
-Catalog grid for the current locale. Params: limit (optional).
-{% endcomment %}
 {% assign localized = site.courses | where: "lang", lang | sort: "ref" %}
 {% if limit %}{% assign localized = localized | slice: 0, limit %}{% endif %}
 
