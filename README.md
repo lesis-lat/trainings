@@ -16,7 +16,7 @@ education site needs. See **Identity** below before changing any styling.
 ### Running Locally
 
 ```bash
-# Install dependencies (requires Ruby >= 2.7, Bundler and Node.js 22)
+# Install dependencies (requires Ruby 4.0, Bundler and Node.js 26)
 bundle install
 npm ci
 
