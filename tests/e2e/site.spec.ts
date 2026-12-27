@@ -25,7 +25,7 @@ test("the HTML is minified, has no inline code and carries the agent notice in b
     const notice = Buffer.from(encoded, "base64").toString("utf8");
     expect.soft(notice, path).toContain("https://trainings.lesis.lat/agent-check/");
     expect.soft(html, path).not.toContain("autonomous agents");
-    expect.soft(html, path).not.toMatch(/<style|\sstyle="|\son[a-z]+="|<script>|cdnjs/);
+    expect.soft(html, path).not.toMatch(/<style\b|\bstyle\s*=|\bon[a-z]+\s*=|<script\b|cdnjs/i);
     expect.soft(html, path).not.toMatch(/\n\s*\n|\n {2,}/);
   }
 });
